@@ -24,7 +24,9 @@ jwt:
 
 app:
   cors:
-    allowed-origins: "${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000,http://localhost:4200}"
+    allowed-origins: "${CORS_ALLOWED_ORIGINS:*}"
+    access-control-allow-methods: POST, GET, PUT, DELETE, OPTIONS
+    access-control-allow-headers: Content-Type, Authorization
   mqtt:
     enabled: ${MQTT_ENABLED:false}
     broker-url: ${MQTT_BROKER_URL:tcp://localhost:1883}
