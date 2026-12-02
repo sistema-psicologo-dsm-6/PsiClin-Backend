@@ -8,7 +8,7 @@ import com.edu.psiclinbe.repository.TipoAtendimentoRepository
 import org.springframework.stereotype.Service
 
 @Service
-class TIpoAtendimentoService(
+class TipoAtendimentoService(
     private val tipoAtendimentoRepository: TipoAtendimentoRepository,
     private val tipoAtendimentoMapper: TipoAtendimentoMapper,
 ) {
