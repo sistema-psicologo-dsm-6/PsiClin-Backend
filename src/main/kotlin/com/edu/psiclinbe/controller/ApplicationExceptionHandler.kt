@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.http.converter.HttpMessageNotReadableException
+import org.springframework.web.server.ResponseStatusException
 
 @RestControllerAdvice
 class ApplicationExceptionHandler {
@@ -72,6 +73,14 @@ class ApplicationExceptionHandler {
             "JSON inválido ou campo com tipo incorreto."
         }
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(mapOf("erro" to message))
+    }
+
+    @ExceptionHandler(ResponseStatusException::class)
+    fun handleResponseStatus(ex: ResponseStatusException): ResponseEntity<Map<String, String>> {
+        val status = HttpStatus.resolve(ex.statusCode.value()) ?: HttpStatus.INTERNAL_SERVER_ERROR
+        return ResponseEntity.status(status).body(
+            mapOf("erro" to (ex.reason ?: "Erro na requisição"))
+        )
     }
 
 }

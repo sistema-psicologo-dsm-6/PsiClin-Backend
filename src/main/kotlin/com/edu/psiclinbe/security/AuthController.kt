@@ -62,4 +62,10 @@ class AuthController(
         val funcionario = funcionarioService.criarAdminInicial(dto)
         return ResponseEntity.status(HttpStatus.CREATED).body(funcionario)
     }
+
+    @GetMapping("/signup/status")
+    fun signupStatus(): ResponseEntity<Map<String, Boolean>> {
+        val administradorExiste = funcionarioService.administradorExiste()
+        return ResponseEntity.ok(mapOf("administradorExiste" to administradorExiste))
+    }
 }

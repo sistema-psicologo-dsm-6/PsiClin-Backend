@@ -96,6 +96,7 @@ class SecurityConfig(
                 val psi = "PSICOLOGO"
 
                 it.requestMatchers(HttpMethod.POST, "/auth/signin", "/auth/signup").permitAll()
+                it.requestMatchers(HttpMethod.GET, "/auth/signup/status").permitAll()
                 it.requestMatchers(
                     "/v3/api-docs/**",
                     "/swagger-ui/**",
@@ -161,6 +162,9 @@ class SecurityConfig(
                      "/salas-atendimento/**",
                      "/tipos-atendimento/**"
                  ).hasAnyRole(admin, recep)
+
+                 // Rotas de autenticação públicas
+                 it.requestMatchers("/auth/**").permitAll()
 
                  it.anyRequest().denyAll()
 

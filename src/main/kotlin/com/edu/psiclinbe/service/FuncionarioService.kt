@@ -131,4 +131,6 @@ class FuncionarioService(
         }
         return salvar(dto.copy(role = Role.ADMIN, ativo = true))
     }
+
+    fun administradorExiste(): Boolean = funcionarioRepository.findAll().any { it.role == com.edu.psiclinbe.model.enums.Role.ADMIN }
 }
